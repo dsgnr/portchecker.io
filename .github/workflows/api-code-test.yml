@@ -26,7 +26,10 @@ jobs:
           python-version: "3.13"
 
       - name: Install Poetry
-        run: python -m pip install poetry==2.2.1
+        uses: snok/install-poetry@a783c322200f0519c7926aa6faa857c4e23e9263 # v1.4.2
+        with:
+          version: "2.2.1"
+          virtualenvs-create: false
 
       - name: Validate poetry.lock
         run: poetry check
@@ -35,16 +38,16 @@ jobs:
         run: poetry install --no-interaction
 
       - name: Test with pytest
-        run: poetry run coverage run -m pytest tests
+        run: coverage run -m pytest tests
 
       - name: Generate Coverage Report
         run: |
-          poetry run coverage report
+          coverage report
           {
             echo '## API coverage'
             echo
             echo '```'
-            poetry run coverage report
+            coverage report
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -60,7 +63,10 @@ jobs:
           python-version: "3.13"
 
       - name: Install Poetry
-        run: python -m pip install poetry==2.2.1
+        uses: snok/install-poetry@a783c322200f0519c7926aa6faa857c4e23e9263 # v1.4.2
+        with:
+          version: "2.2.1"
+          virtualenvs-create: false
 
       - name: Validate poetry.lock
         run: poetry check
@@ -69,7 +75,7 @@ jobs:
         run: poetry install --no-interaction
 
       - name: Run pylint
-        run: poetry run pylint api tests
+        run: pylint api tests
 
   isort:
     runs-on: ubuntu-latest
@@ -83,7 +89,10 @@ jobs:
           python-version: "3.13"
 
       - name: Install Poetry
-        run: python -m pip install poetry==2.2.1
+        uses: snok/install-poetry@a783c322200f0519c7926aa6faa857c4e23e9263 # v1.4.2
+        with:
+          version: "2.2.1"
+          virtualenvs-create: false
 
       - name: Validate poetry.lock
         run: poetry check
@@ -92,4 +101,4 @@ jobs:
         run: poetry install --no-interaction
 
       - name: Run isort
-        run: poetry run isort api tests --check-only
+        run: isort api tests --check-only
