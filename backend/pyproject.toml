@@ -14,7 +14,7 @@ readme = "../README.md"
 [tool.poetry.dependencies]
 python = "^3.13"
 litestar = {extras = ["prometheus"], version = "^2.21.1"}
-gunicorn = "26.2.0"
+gunicorn = "27.0.1"
 pydantic = "^2.12.5"
 uvicorn = {version = ">=0.42,<0.55", extras = ["standard"]}
 
